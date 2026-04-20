@@ -1,0 +1,231 @@
+:root {
+        --paper: #fdfaf5;
+        --ink: #2b2b2b;
+        --gold: #b2967d;
+        --line: #e8e4db;
+        --accent: #9d2933;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Georgia", "Times New Roman", serif;
+        background-color: var(--paper);
+        color: var(--ink);
+        padding: 60px 24px 80px;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      .main-wrapper {
+        width: 100%;
+        max-width: 640px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      /* ── Header ── */
+      header {
+        margin-bottom: 56px;
+      }
+
+      header h1 {
+        font-weight: 200;
+        font-size: 2.4rem;
+        letter-spacing: 0.12em;
+        color: var(--ink);
+      }
+
+      /* ── Input area ── */
+      .input-area {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        border-bottom: 1px solid var(--gold);
+        padding-bottom: 2px;
+        margin-bottom: 72px;
+      }
+
+      #taskinput {
+        flex: 1;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 1rem;
+        outline: none;
+        color: var(--ink);
+        padding: 12px 0;
+      }
+
+      #taskinput::placeholder {
+        color: var(--gold);
+        opacity: 0.6;
+        font-style: italic;
+      }
+
+      #addbtn {
+        background: transparent;
+        border: none;
+        color: var(--gold);
+        font-size: 0.8rem;
+        font-family: inherit;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: color 0.2s;
+        padding: 12px 16px;
+        white-space: nowrap;
+      }
+
+      #addbtn:hover {
+        color: var(--ink);
+      }
+
+      #resetbtn {
+        background: transparent;
+        border: none;
+        border-left: 1px solid var(--line);
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        opacity: 0.55;
+        transition: opacity 0.2s;
+        padding: 12px 16px;
+        white-space: nowrap;
+      }
+
+      #resetbtn:hover {
+        opacity: 1;
+      }
+
+      /* ── Lists container ── */
+      .lists-container {
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+      }
+
+      /* ── Section heading ── */
+      h3 {
+        font-size: 0.7rem;
+        font-weight: 400;
+        letter-spacing: 0.45em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 24px;
+        padding-left: 14px;
+        border-left: 1.5px solid var(--gold);
+      }
+
+      /* ── Task item ── */
+      .task-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        transition:
+          padding-left 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .task-item:hover {
+        padding-left: 8px;
+        border-bottom-color: var(--gold);
+      }
+
+      .task-text {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--ink);
+        flex: 1;
+        padding-right: 16px;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .action-btn {
+        background: transparent;
+        border: none;
+        font-family: sans-serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        color: var(--gold);
+        transition: color 0.2s;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+
+      .finish-btn:hover {
+        color: var(--ink);
+      }
+
+      .remove-btn:hover {
+        color: var(--accent);
+      }
+
+      /* ── Finished state ── */
+      .finished-item .task-text {
+        color: #aaa;
+        text-decoration: line-through;
+        text-decoration-color: var(--line);
+      }
+
+      /* ── Count bar ── */
+      #count {
+        display: flex;
+        gap: 16px;
+        margin-top: 48px;
+        font-size: 0.75rem;
+        color: #aaa;
+        letter-spacing: 0.05em;
+      }
+
+      /* ── Hidden sections ── */
+      .visibility {
+        display: none;
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 480px) {
+        body {
+          padding: 36px 16px 60px;
+        }
+
+        header h1 {
+          font-size: 1.8rem;
+        }
+
+        .input-area {
+          flex-wrap: wrap;
+          gap: 0;
+        }
+
+        #taskinput {
+          width: 100%;
+        }
+
+        #addbtn,
+        #resetbtn {
+          flex: 1;
+          text-align: center;
+          border-left: none;
+
+          padding: 10px 0;
+        }

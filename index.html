@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>TO DO LIST</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <header>
+        <h1>TO DO LIST</h1>
+      </header>
+
+      <div class="input-area">
+        <input
+          type="text"
+          id="taskinput"
+          placeholder="enter a new task" />
+        <button id="addbtn">Add</button>
+        <button id="resetbtn">Reset All</button>
+      </div>
+
+      <div class="lists-container">
+        <section id="activesection">
+          <h3>Active Tasks</h3>
+          <div id="tasklist"></div>
+        </section>
+
+        <section id="finishedsection">
+          <h3>Finished Tasks</h3>
+          <div id="finishtasklist"></div>
+        </section>
+      </div>
+
+      <div id="count">
+        <span id="totalcount"></span>
+        <span id="activecount"></span>
+        <span id="finishedcount"></span>
+      </div>
+    </div>
+
+    
+    </script>
+  </body>
+</html>
